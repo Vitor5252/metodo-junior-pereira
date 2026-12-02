@@ -359,7 +359,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
 .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:28%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75) 50%,rgba(255,255,255,0));transform:skewX(-20deg) translateX(0);animation:navalha 4.2s ease-in-out infinite;pointer-events:none;z-index:-1}
 @keyframes navalha{0%,62%{left:-40%}82%,100%{left:130%}}
 /* espelho de barbearia no antes e depois */
-.ba{border:0;padding:0;box-shadow:0 0 0 1px #3a3220,0 0 0 6px #121214,0 0 0 7px #4a3f25,0 18px 40px rgba(0,0,0,.55)}
+.ba{aspect-ratio:4/5;border:0;padding:0;box-shadow:0 0 0 1px #3a3220,0 0 0 6px #121214,0 0 0 7px #4a3f25,0 18px 40px rgba(0,0,0,.55)}
 .ba::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.28) 48%,rgba(255,255,255,0) 60%);transform:translateX(-120%)}
 .ba.glint::after{animation:reflexo .9s ease-out}
 @keyframes reflexo{to{transform:translateX(120%)}}
@@ -376,6 +376,21 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
 @media(max-width:760px){.hero-img{height:min(70vw,440px);object-position:50% 24%}.hero-band::after{background:linear-gradient(0deg,#0c0a08 0%,#0c0a08 calc(100% - min(70vw,440px)),rgba(12,10,8,.35) calc(100% - min(70vw,440px) + 140px),rgba(12,10,8,0) 100%)}.hero-glow{width:90%;right:-20%;top:-20%}.hero-in{align-items:flex-end;padding-top:calc(min(70vw,440px) - 60px);min-height:0;padding-bottom:40px}.sig{top:calc(min(70vw,440px) - 120px);bottom:auto}.offer,.bio,.who,.mods,.mech{grid-template-columns:minmax(0,1fr)}.mech div+div{border-left:0;border-top:1px solid var(--line)}.photo{max-height:440px;order:-1}.hero>div:first-child{order:0}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.sticky .nm{display:none}.ba-grid{grid-template-columns:minmax(0,1fr);gap:14px}.ba .hint{display:block}.deliv,.g3,.g2{grid-template-columns:minmax(0,1fr)}header.top .btn{display:none}.sticky p{font-size:13px}.btn{width:100%}.final .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* topo: Júnior recortado sobre o fundo da página, com luz dourada atrás */
+.hero-glow{display:block!important;position:absolute;z-index:-3;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(230,206,130,.30),rgba(201,168,76,.10) 55%,rgba(201,168,76,0));mix-blend-mode:normal}
+.hero-img{position:absolute;object-fit:contain;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 14%);mask-image:linear-gradient(0deg,transparent 0,#000 14%)}
+.hero-band::after{background:linear-gradient(0deg,#08080a 0%,rgba(8,8,10,0) 18%)!important}
+@media(min-width:761px){
+.hero-img{top:auto;bottom:0;left:auto;right:max(16px,calc((100% - 1080px)/2 - 20px));height:92%;width:auto;max-width:48%}
+.hero-glow{top:6%;right:max(0px,calc((100% - 1080px)/2 - 60px));left:auto;width:min(46vw,620px);height:min(46vw,620px)}
+}
+@media(max-width:760px){
+.hero-img{top:16px;bottom:auto;left:50%;transform:translateX(-50%);right:auto;height:min(92vw,440px);width:auto;max-width:none}
+.hero-glow{top:-10px;left:50%;transform:translateX(-50%);width:110vw;height:110vw;max-width:560px;max-height:560px}
+.hero-in{padding-top:calc(min(92vw,440px) - 30px)}
+.sig{top:calc(min(92vw,440px) - 90px)}
+}
 </style>
 </head>
 <body>
@@ -389,8 +404,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
 
 <!-- HERO -->
 <section class="hero-band">
-  <img class="hero-bg" src="jp-hero.jpg" alt="" aria-hidden="true">
-  <img class="hero-img" src="jp-hero.jpg" width="1300" height="1949" alt="Júnior Pereira de camisa preta, segurando a tesoura">
+  <img class="hero-img" src="jp-hero.webp" width="1153" height="1575" alt="Júnior Pereira de camisa preta, segurando a tesoura">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -398,7 +412,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
       <p class="lead">O método de quem já transformou mais de 5.000 vidas com prótese capilar, do zero ao atendimento profissional, para você atender bem e manter o cliente voltando todo mês.</p>
       <div class="facts">
         <div><b>A a Z</b><span>curso completo de prótese</span></div>
-        <div><b>Todos os tipos</b><span>de curta a longa, afro e grisalha</span></div>
+        <div><b>Todo tipo</b><span>de prótese: curta, longa, afro, grisalha</span></div>
         <div><b>Certificado</b><span>ao concluir as aulas</span></div>
         <div><b>7 dias</b><span>de garantia</span></div>
       </div>
@@ -674,7 +688,7 @@ const CONFIG = {
 const pairs = [1,2,3];
 const BA_LBL = { 1: 'Prótese grisalha', 2: 'Prótese longa', 3: 'Prótese afro' };
 const ba = document.getElementById('ba');
-ba.innerHTML = pairs.map(n => `<div class="ba" role="button" tabindex="0" aria-pressed="false" aria-label="${BA_LBL[n]}: alternar antes e depois"><img src="antes-${n}.jpg" alt="Cliente ${n} antes da prótese capilar" loading="lazy" width="900" height="900"><img class="af" src="depois-${n}.jpg" alt="Cliente ${n} depois da prótese capilar" loading="lazy" width="900" height="900"><span class="balbl">${BA_LBL[n]}</span><div class="seg" aria-hidden="true"><span>Antes</span><span>Depois</span></div></div>`).join('');
+ba.innerHTML = pairs.map(n => `<div class="ba" role="button" tabindex="0" aria-pressed="false" aria-label="${BA_LBL[n]}: alternar antes e depois"><img src="antes-${n}.jpg" alt="Cliente ${n} antes da prótese capilar" loading="lazy" width="720" height="900"><img class="af" src="depois-${n}.jpg" alt="Cliente ${n} depois da prótese capilar" loading="lazy" width="720" height="900"><span class="balbl">${BA_LBL[n]}</span><div class="seg" aria-hidden="true"><span>Antes</span><span>Depois</span></div></div>`).join('');
 const cards = [...ba.children];
 let touched = false;
 const flip = (c, v) => { const on = v ?? !c.classList.contains('on'); if (on !== c.classList.contains('on')) { c.classList.remove('glint'); void c.offsetWidth; c.classList.add('glint'); } c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); };
