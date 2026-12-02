@@ -59,6 +59,8 @@ header.top .btn{min-height:44px;padding:10px 18px;font-size:15px;box-shadow:none
 .tag{display:inline-block;background:var(--esp2);border:1px solid #3a2c23;color:var(--cob2);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:20px}
 .tag-black{background:#f2b705;border-color:#f2b705;color:#17110d;font-weight:800;margin-right:8px}
 .hero-band{position:relative;background:#0c0a08;color:#f4ece6;overflow:hidden;isolation:isolate}
+.hero-bg{display:none}
+.hero-glow{display:none}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 22%;z-index:-2}
 .hero-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c0a08 0%,rgba(12,10,8,.94) 34%,rgba(12,10,8,.55) 56%,rgba(12,10,8,.05) 78%),linear-gradient(0deg,#0c0a08 0%,rgba(12,10,8,0) 30%)}
 .hero-glow{position:absolute;z-index:-1;right:6%;top:-10%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(242,183,5,.32),rgba(242,183,5,0));mix-blend-mode:screen;pointer-events:none}
@@ -347,7 +349,7 @@ footer{background:#050506;color:#7d7870;border-top:1px solid var(--line)}
 .sig{border-right-color:var(--gold1)}
 .facts div{border-top-color:var(--gold1)}
 .hero-band{background:var(--bg);padding-inline:max(5vw,16px)}
-@media(min-width:761px){.hero-img{left:auto;right:max(0px,calc((100% - 1240px)/2));width:min(50%,620px);object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 86%,transparent 100%)}.hero-band::after{background:linear-gradient(90deg,#08080a 0%,rgba(8,8,10,.92) 36%,rgba(8,8,10,.35) 55%,rgba(8,8,10,0) 72%),linear-gradient(0deg,#08080a 0%,rgba(8,8,10,0) 26%)}}
+@media(min-width:761px){.hero-band{--hl:max(45%,calc((100% - 1240px)/2 + 560px))}.hero-img{left:var(--hl);right:auto;width:auto;height:100%;max-width:none;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}.hero-bg{display:block;position:absolute;top:0;bottom:0;left:var(--hl);width:calc(100% - var(--hl));height:100%;object-fit:cover;object-position:0% 0%;filter:blur(30px) brightness(.6);transform:scale(2.2);transform-origin:0 0;z-index:-3;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}.hero-band::after{background:linear-gradient(90deg,#08080a 0%,rgba(8,8,10,.92) 36%,rgba(8,8,10,.35) 55%,rgba(8,8,10,0) 72%),linear-gradient(0deg,#08080a 0%,rgba(8,8,10,0) 26%)}}
 .hero-in{padding-inline:0}
 header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
 .disc{color:var(--mut)}
@@ -387,6 +389,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
 
 <!-- HERO -->
 <section class="hero-band">
+  <img class="hero-bg" src="jp-hero.jpg" alt="" aria-hidden="true">
   <img class="hero-img" src="jp-hero.jpg" width="1300" height="1949" alt="Júnior Pereira de camisa preta, segurando a tesoura">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-in">
@@ -395,7 +398,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
       <p class="lead">O método de quem já transformou mais de 5.000 vidas com prótese capilar, do zero ao atendimento profissional, para você atender bem e manter o cliente voltando todo mês.</p>
       <div class="facts">
         <div><b>A a Z</b><span>curso completo de prótese</span></div>
-        <div><b>4 tipos</b><span>curta, longa, afro e grisalha</span></div>
+        <div><b>Todos os tipos</b><span>de curta a longa, afro e grisalha</span></div>
         <div><b>Certificado</b><span>ao concluir as aulas</span></div>
         <div><b>7 dias</b><span>de garantia</span></div>
       </div>
@@ -425,7 +428,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
     <svg class="fios" viewBox="0 0 1000 110" aria-hidden="true"></svg>
     <div class="sec-head">
       <h2>Do antes ao espelho, <span class="g">no mesmo dia</span></h2>
-      <p class="lead mut">Os últimos atendimentos do Júnior que viralizaram. Toque na foto para ver a transformação. É isso que você vai aprender a entregar.</p>
+      <p class="lead mut">Atendimentos do Júnior no atelier. Toque na foto para ver a transformação. É isso que você vai aprender a entregar.</p>
     </div>
     <div class="ba-grid" id="ba"></div>
   </div>
@@ -436,7 +439,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
   <div class="wrap">
     <div class="sec-head">
       <h2>Todo tipo de prótese, <span class="g">em movimento</span></h2>
-      <p class="lead mut">Curta, longa, afro e grisalha: aplicações reais no atelier do Júnior. Toque no vídeo para ligar o som.</p>
+      <p class="lead mut">Curta, longa, afro, grisalha e o que mais sentar na cadeira, direto do atelier do Júnior. Toque no vídeo para ligar o som.</p>
     </div>
     <div class="reels" id="reels"></div>
     <div class="aula">
@@ -483,7 +486,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
     <div class="mods">
       <div class="mod"><span class="num">01</span><div><h3>Do zero ao protético</h3><p>O caminho para virar um ótimo protético, mesmo sem nunca ter aplicado uma prótese.</p></div></div>
       <div class="mod"><span class="num">02</span><div><h3>O passo a passo detalhado</h3><p>Cada etapa na prática, com as técnicas próprias que o Júnior usa no atelier.</p></div></div>
-      <div class="mod"><span class="num">03</span><div><h3>Todos os tipos de prótese</h3><p>Curta, longa, afro e grisalha, para você atender qualquer cliente que sentar na sua cadeira.</p></div></div>
+      <div class="mod"><span class="num">03</span><div><h3>Todos os tipos de prótese</h3><p>Curta, longa, afro, grisalha e muito mais, para você atender qualquer cliente que sentar na sua cadeira.</p></div></div>
       <div class="mod"><span class="num">04</span><div><h3>Um serviço de muita procura no seu salão</h3><p>Como transformar a prótese numa nova fonte de renda no seu salão, estúdio ou barbearia.</p></div></div>
     </div>
   </div>
@@ -496,7 +499,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
     <div class="deliv">
       <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><p><b>Aulas em vídeo</b><span>Assista quando e onde quiser, no celular ou computador.</span></p></div>
       <div><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><p><b>Prótese de A a Z</b><span>Do zero ao atendimento completo, sem pular etapa.</span></p></div>
-      <div><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-5 7-5 10a5 5 0 0 0 10 0c0-3-2-6-5-10z"/></svg><p><b>Todos os tipos</b><span>Curta, longa, afro e grisalha.</span></p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3c-3 4-5 7-5 10a5 5 0 0 0 10 0c0-3-2-6-5-10z"/></svg><p><b>Todos os tipos</b><span>Curta, longa, afro, grisalha e muito mais.</span></p></div>
       <div><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><p><b>Certificado</b><span>Emitido pela Hotmart quando você conclui todas as aulas.</span></p></div>
       <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg><p><b>Lista de fornecedores</b><span>Onde o Júnior compra, liberada ao concluir o curso.</span></p></div>
       <div><svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p><b>Garantia de 7 dias</b><span>Não gostou, pede o reembolso pela Hotmart.</span></p></div>
@@ -556,7 +559,7 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
     <div class="stack">
       <ul>
         <li><span>Método Prótese Capilar Júnior Pereira</span><s>R$&nbsp;899</s></li>
-        <li><span>Todos os tipos: curta, longa, afro e grisalha</span><em>incluso</em></li>
+        <li><span>Todos os tipos de prótese</span><em>incluso</em></li>
         <li><span>Certificado de conclusão</span><em>incluso</em></li>
         <li><span>Lista de fornecedores do Júnior</span><em>incluso</em></li>
         <li class="pay"><span>Você paga hoje</span><em>R$&nbsp;197</em></li>
