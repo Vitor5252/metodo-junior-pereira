@@ -179,7 +179,7 @@ header.top .btn{min-height:44px;padding:10px 18px;font-size:15px;box-shadow:none
 .reel .play svg{width:22px;height:22px;fill:var(--gold2);margin-left:4px}
 .reel.playing .play{opacity:0}
 .reel:focus-visible{outline:3px solid var(--gold1);outline-offset:6px}
-@media(max-width:760px){.aula{grid-template-columns:minmax(0,1fr)}.aula .reels.solo{max-width:280px;margin:0 auto}.reels:not(.solo){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding:8px max(5vw,16px) 12px}.reel{flex:0 0 68%;scroll-snap-align:center}}
+@media(max-width:760px){.aula{grid-template-columns:minmax(0,1fr)}.aula .reels.solo{width:100%;max-width:280px;margin:0 auto}.reels:not(.solo){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,16px));padding:8px max(5vw,16px) 12px}.reel{flex:0 0 68%;scroll-snap-align:center}}
 /* para quem */
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .who ul{list-style:none;margin:16px 0 0;padding:0}
@@ -391,6 +391,17 @@ header.top{padding-inline:max(5vw,16px,calc((100vw - 1080px)/2))}
 .hero-in{padding-top:calc(min(92vw,440px) - 30px)}
 .sig{top:calc(min(92vw,440px) - 90px)}
 }
+
+/* entrada suave */
+@keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+.hero-copy>*{animation:surgir .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.12s}.hero-copy>*:nth-child(3){animation-delay:.22s}.hero-copy>*:nth-child(4){animation-delay:.32s}.hero-copy>*:nth-child(5){animation-delay:.42s}
+.hero-img{animation:aparecer 1.2s ease-out .15s both}.hero-glow{animation:aparecer 1.6s ease-out both}.sig{animation:aparecer 1s ease-out .6s both}
+header.top{animation:aparecer .6s ease-out both}
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hero-copy>*,.hero-img,.hero-glow,.sig,header.top{animation:none}html.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -773,6 +784,15 @@ if (!still) {
   const reelObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? startReel(e.target) : stopReel(e.target)), { threshold: .6 });
   reels.forEach(r => reelObs.observe(r));
 }
+
+/* seções surgem ao rolar */
+document.documentElement.classList.add('js');
+const rvEls = [...document.querySelectorAll('main > section .wrap, body > section .wrap')].filter(w => !w.closest('.hero-band'));
+rvEls.forEach(e => e.classList.add('rv'));
+if ('IntersectionObserver' in window) {
+  const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+  rvEls.forEach(e => rvObs.observe(e));
+} else rvEls.forEach(e => e.classList.add('in'));
 
 /* aviso de rascunho */
 const cliente = on => document.documentElement.classList.toggle('cliente', on);
