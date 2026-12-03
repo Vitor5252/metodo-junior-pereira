@@ -687,22 +687,6 @@ html.js .rv.in{opacity:1;transform:none}
   <a class="btn" href="#inscricao" data-open>Quero me inscrever</a>
 </div>
 
-<!-- MODAL DE CAPTURA -->
-<div class="modal" id="inscricao" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <form class="box" id="lead" novalidate>
-    <button type="button" class="close" aria-label="Fechar" id="mclose">×</button>
-    <h2 id="mt">Falta só um passo</h2>
-    <p class="mut" style="margin-top:6px">Preencha para ir ao pagamento seguro.</p>
-    <label for="nome">Seu nome</label>
-    <input id="nome" name="nome" autocomplete="name" placeholder="Nome completo" required>
-    <div class="err" id="enome"></div>
-    <label for="whats">Seu WhatsApp</label>
-    <input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(48) 99999-9999" required>
-    <div class="err" id="ewhats"></div>
-    <button class="btn" type="submit" id="go">Ir para o pagamento</button>
-    <p class="priv">Seus dados ficam só com o Júnior. Sem spam.</p>
-  </form>
-</div>
 
 <script>
 {
@@ -710,8 +694,6 @@ html.js .rv.in{opacity:1;transform:none}
 const CONFIG = {
   // Link do checkout Hotmart (confirmado na página do produto)
   checkout: "https://pay.hotmart.com/R108330442B",
-  // Webhook para salvar o lead (planilha, CRM, n8n, RD...). Deixe "" para não enviar.
-  webhook: "",
   // Eventos de pixel (Meta / Google) disparam se as tags estiverem instaladas no <head>
 };
 
@@ -834,48 +816,16 @@ const onScroll = () => {
 onScroll();
 addEventListener('scroll', onScroll, {passive:true});
 
-/* modal */
-const modal = document.getElementById('inscricao');
-const nome = document.getElementById('nome');
-const whats = document.getElementById('whats');
-const open = e => { e.preventDefault(); modal.classList.add('on'); setTimeout(()=>nome.focus(),30); if (window.fbq) fbq('track','InitiateCheckout'); };
-const close = () => modal.classList.remove('on');
-document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', open));
-document.getElementById('mclose').onclick = close;
-modal.addEventListener('click', e => { if (e.target === modal) close(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-
-/* máscara de telefone */
-whats.addEventListener('input', () => {
-  let d = whats.value.replace(/\D/g,'').slice(0,11);
-  let v = d;
-  if (d.length > 2) v = `(${d.slice(0,2)}) ${d.slice(2)}`;
-  if (d.length > 7) v = `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
-  whats.value = v;
-});
-
-/* envio: valida, salva lead e manda pro checkout */
-document.getElementById('lead').addEventListener('submit', async e => {
-  e.preventDefault();
-  const n = nome.value.trim(), d = whats.value.replace(/\D/g,'');
-  let ok = true;
-  const set = (el, id, msg) => { el.setAttribute('aria-invalid', msg ? 'true' : 'false'); document.getElementById(id).textContent = msg; if (msg) ok = false; };
-  set(nome, 'enome', n.split(/\s+/).length < 2 ? 'Digite nome e sobrenome.' : '');
-  set(whats, 'ewhats', d.length < 10 ? 'Digite o WhatsApp com DDD.' : '');
-  if (!ok) return;
-  const btn = document.getElementById('go');
-  btn.textContent = 'Abrindo o pagamento...'; btn.disabled = true;
-  const params = new URLSearchParams(location.search); // mantém UTMs/gclid da campanha
-  const lead = { nome:n, whatsapp:d, origem:location.href, data:new Date().toISOString(), utm_source:params.get('utm_source')||'', utm_campaign:params.get('utm_campaign')||'' };
-  if (CONFIG.webhook) { try { await fetch(CONFIG.webhook, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(lead), keepalive:true}); } catch(_) {} }
-  if (window.fbq) fbq('track','Lead');
-  if (window.gtag) gtag('event','generate_lead');
+/* botões de compra: vão direto para o checkout da Hotmart, levando as UTMs da campanha */
+const params = new URLSearchParams(location.search);
+const checkoutUrl = () => {
   const url = new URL(CONFIG.checkout);
-  url.searchParams.set('name', n);
-  url.searchParams.set('phonenumber', d.slice(2));
-  url.searchParams.set('phoneac', d.slice(0,2));
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { if (params.get(k)) url.searchParams.set(k, params.get(k)); });
-  location.href = url.toString();
+  return url.toString();
+};
+document.querySelectorAll('[data-open]').forEach(a => {
+  a.href = checkoutUrl();
+  a.addEventListener('click', () => { if (window.fbq) fbq('track','InitiateCheckout'); if (window.gtag) gtag('event','begin_checkout'); });
 });
 }
 </script>
