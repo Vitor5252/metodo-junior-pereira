@@ -325,6 +325,9 @@ header.top{background:rgba(8,8,10,.92);backdrop-filter:blur(8px);border-bottom:1
 .bump li .px s{grid-row:auto;grid-column:auto;font-size:13px}
 .bump li .px b{font-size:15px;color:var(--gold2)}
 .bump li .px em.new{grid-row:auto;grid-column:auto}
+.bump li .px a.buy{font:700 13px Montserrat,sans-serif;color:var(--gold2);text-decoration:none;border:1px solid #5a4b26;border-radius:8px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center}
+.bump li .px a.buy:hover{background:#1c1a14}
+.bump li .px a.buy.todo{font-size:11px;padding:2px 6px;border-style:dashed}
 .bump-vid{margin-top:12px;min-height:90px;font-size:13px}
 .bump>p{font-size:15px;color:var(--mut);margin-top:6px}
 .bump ul{list-style:none;margin:12px 0 0;padding:0}
@@ -617,12 +620,12 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
     <div class="bump">
       <h3>Leve o pacote completo</h3>
-      <p>No checkout você pode adicionar os outros cursos do Júnior. Comprando junto, o pacote sai bem mais em conta:</p>
+      <p>Complete sua formação com os outros cursos do Júnior. Comprando junto no checkout do Método, o pacote sai bem mais em conta:</p>
       <div class="todo-box bump-vid">VÍDEO DO JÚNIOR CHAMANDO PARA O PACOTE (ele vai gravar)</div>
       <ul>
-        <li><b>Colorimetria</b><span>A cor perfeita da prótese, essencial para manter a manutenção do cliente em dia.</span><s>R$&nbsp;97</s></li>
-        <li><b>Depilação de nariz e orelha</b><span>Um serviço rápido que aumenta o ticket médio de cada atendimento.</span><s>R$&nbsp;37,90</s></li>
-        <li><b>Gestão de Pessoas na Barbearia</b><span>Para quem começa a contratar: como liderar a equipe e reduzir a troca de funcionários.</span><span class="px"><s>R$&nbsp;297</s><b>R$&nbsp;27</b><em class="new">Lança 07/12</em></span></li>
+        <li><b>Colorimetria</b><span>A cor perfeita da prótese, essencial para manter a manutenção do cliente em dia.</span><span class="px"><b>R$&nbsp;97</b><a class="buy" data-ck="L108352447X" href="https://pay.hotmart.com/L108352447X">Comprar</a></span></li>
+        <li><b>Depilação de nariz e orelha</b><span>Um serviço rápido que aumenta o ticket médio de cada atendimento.</span><span class="px"><b>R$&nbsp;37,90</b><a class="buy" data-ck="V108413068X" href="https://pay.hotmart.com/V108413068X">Comprar</a></span></li>
+        <li><b>Gestão de Pessoas na Barbearia</b><span>Para quem começa a contratar: como liderar a equipe e reduzir a troca de funcionários.</span><span class="px"><s>R$&nbsp;297</s><b>R$&nbsp;27</b><em class="new">Lança 07/12</em><a class="buy todo" href="#">link no lançamento</a></span></li>
       </ul>
     </div>
     <div class="guar">
@@ -823,6 +826,7 @@ const checkoutUrl = () => {
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { if (params.get(k)) url.searchParams.set(k, params.get(k)); });
   return url.toString();
 };
+document.querySelectorAll('a.buy[data-ck]').forEach(a => { const u = new URL(a.href); ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { if (params.get(k)) u.searchParams.set(k, params.get(k)); }); a.href = u.toString(); });
 document.querySelectorAll('[data-open]').forEach(a => {
   a.href = checkoutUrl();
   a.addEventListener('click', () => { if (window.fbq) fbq('track','InitiateCheckout'); if (window.gtag) gtag('event','begin_checkout'); });
